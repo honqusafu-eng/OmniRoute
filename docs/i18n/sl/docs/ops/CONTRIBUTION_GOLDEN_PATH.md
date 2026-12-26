@@ -47,8 +47,8 @@ Spodnji ukazi so minimalna osredotočena preverjanja, ne pa dovoljenje za presko
 ```bash
 npm run check:provider-consistency
 npm run check:provider-assets
-node --import tsx/esm --test tests/unit/provider-translate-path-golden.test.ts
-node --import tsx/esm --test tests/unit/<provider-or-executor>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/provider-translate-path-golden.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/<provider-or-executor>.test.ts
 npm run gen:provider-reference   # preview the generated reference; do not commit it
 npm run lint
 ```
@@ -67,7 +67,7 @@ Preizkusite tudi vsako zadevno družino zahtev: klepet, odgovore, slike, vdelave
 **Osredotočena zanka**
 
 ```bash
-node --import tsx/esm --test tests/unit/combo-<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/combo-<behavior>.test.ts
 npm run test:combo:matrix        # strategy or dispatch changes
 npm run check:known-symbols      # strategy registration changes
 npm run lint
@@ -86,7 +86,7 @@ Lokalno uporabite deterministične zaslepljene teste navzgor. Kombinirani dimnik
 **Osredotočena zanka**
 
 ```bash
-node --import tsx --test tests/unit/dashboard/<feature>.test.ts
+node --import tsx --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/dashboard/<feature>.test.ts
 npx vitest run --config vitest.config.ts tests/unit/ui/<component>.test.tsx
 npm run check:dashboard-typecheck
 npm run lint
@@ -100,7 +100,7 @@ Zaženite aplikacijo za interakcijo ali vizualne spremembe in preverite ozka in 
 
 - `src/i18n/messages/en.json` je vir UI ; `config/i18n.json` je izvor področne nastavitve.
 - katalogi CLI živijo ločeno pod `bin/cli/locales/`.
-- Natančno ohranite ograde in oznake ICU. Ne prevajajte imen product/provider/model, imen protokolov in glav, ukazov, identifikatorjev code/JSON, URLs, spremenljivk okolja ali zaščitenih izrazov, kot so `OmniRoute`, `OAuth`, `MCP` in `A2A`. Trenutni seznam virov je `scripts/i18n/glossary/protected-terms.json`.
+- Natančno ohranite ograde in oznake ICU. Do not translate product/provider/model names, protocol and header names, commands, code/JSON identifiers, URLs, environment variables, or protected terms such as `OmniRoute`, `OAuth`, `MCP`, and `A2A`. Trenutni seznam virov je `scripts/i18n/glossary/protected-terms.json`.
 
 Funkcija PR ureja samo `src/i18n/messages/en.json` (CLI: `bin/cli/locales/en.json`); druge področne nastavitve se dokončajo enkrat na izdajo z osvežitvijo izdaje ali prevodnim valom (`docs/guides/I18N.md` → "samo funkcija PRs dotik `en.json` "). `npm run check:pr-derived-paths` ne deluje z funkcijo PR, ki ureja drug področni katalog.
 
@@ -118,7 +118,7 @@ npm run lint
 
 Brez `--mode=pr` se ta vrata izvajajo v načinu sprostitve lokalno in poročajo o vsakem ključu, ki ga je cikel dodal ali prepisal v `en.json`; to je delo osvežitve izdaje, ne vašega PR-ja.
 
-To je smernica za obstoječi sistem in ne vabilo k razširitvi orodij ali ključnega modela. Obliži i18n naj ostanejo kirurški, medtem ko se načrtuje nadomestni sistem. Ne izvajajte ukazov za prevajanje, ki kličejo zunanje storitve, razen če naloga izrecno zahteva generirane prevode in ste pregledali nastalo diff.
+To je smernica za obstoječi sistem in ne vabilo k razširitvi orodij ali ključnega modela. Obliži i18n naj ostanejo kirurški, medtem ko se načrtuje nadomestni sistem. Do not run translation commands that call external services unless the task explicitly requires generated translations and you have reviewed the resulting diff.
 
 ### CLI
 
@@ -131,7 +131,7 @@ To je smernica za obstoječi sistem in ne vabilo k razširitvi orodij ali ključ
 **Osredotočena zanka**
 
 ```bash
-node --import tsx/esm --test tests/unit/cli/<command>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/cli/<command>.test.ts
 node scripts/check/check-cli-i18n.mjs --mode=pr
 npm run build:cli             # generated/bundled CLI changes
 npm run check:pack-policy     # package-surface changes
@@ -153,8 +153,8 @@ Uporabite natančen ukaz v začasnem podatkovnem imeniku, ko je vedenje odvisno 
 ```bash
 npm run check:migration-numbering
 npm run check:db-rules
-node --import tsx/esm --test tests/unit/db/<domain>.test.ts
-node --import tsx/esm --test tests/unit/db/migration-<number>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/<domain>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/db/migration-<number>.test.ts
 npm run lint
 ```
 
@@ -171,7 +171,7 @@ Pri dodajanju selitve preizkusite tako novo bazo podatkov kot nadgradnjo s prej�
 **Osredotočena zanka**
 
 ```bash
-node --import tsx/esm --test tests/unit/build/<behavior>.test.ts
+node --import tsx/esm --import ./open-sse/utils/setupPolyfill.ts --import ./tests/_setup/isolateDataDir.ts --test tests/unit/build/<behavior>.test.ts
 npm run check:build-scope
 npm run check:lockfile         # dependency or lockfile changes
 npm run check:pack-policy      # published package surface changes
